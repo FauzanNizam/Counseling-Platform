@@ -20,6 +20,7 @@ class KonsultasiModel extends Model
         'waktu_mulai',
         'waktu_selesai',
         'durasi_menit',
+        'total_biaya',
         'status',
         'titik_jemput',
         'titik_tujuan',
