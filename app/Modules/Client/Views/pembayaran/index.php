@@ -1,4 +1,3 @@
-
 <?= $this->extend('Modules\Shared\Views\layouts\client') ?>
 <?= $this->section('content') ?>
 
@@ -102,12 +101,12 @@ if ($statusBayar === 'Sukses') {
         right: -65px;
         width: 240px;
         height: 240px;
-        border: 38px solid rgba(255,255,255,.08);
+        border: 38px solid rgba(255, 255, 255, .08);
         border-radius: 50%;
         pointer-events: none;
     }
 
-    .payment-page .payment-header > * {
+    .payment-page .payment-header>* {
         position: relative;
         z-index: 1;
     }
@@ -118,9 +117,9 @@ if ($statusBayar === 'Sukses') {
         gap: 8px;
         margin-bottom: 16px;
         padding: 7px 13px;
-        border: 1px solid rgba(255,255,255,.3);
+        border: 1px solid rgba(255, 255, 255, .3);
         border-radius: 30px;
-        background: rgba(255,255,255,.12);
+        background: rgba(255, 255, 255, .12);
         color: #fff;
         font-size: 13px;
     }
@@ -205,7 +204,7 @@ if ($statusBayar === 'Sukses') {
         border: 1px solid var(--pay-border);
         border-radius: 15px;
         background: #fff;
-        box-shadow: 0 3px 14px rgba(61,31,100,.025);
+        box-shadow: 0 3px 14px rgba(61, 31, 100, .025);
     }
 
     .payment-page .payment-card-heading {
@@ -342,7 +341,7 @@ if ($statusBayar === 'Sukses') {
     .payment-page .payment-field select:focus,
     .payment-page .payment-field input:focus {
         border-color: #8b5cf6;
-        box-shadow: 0 0 0 3px rgba(124,58,237,.1);
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, .1);
     }
 
     .payment-page .payment-field small {
@@ -665,8 +664,7 @@ if ($statusBayar === 'Sukses') {
 
     <a
         href="<?= site_url('client/jadwal') ?>"
-        class="payment-back"
-    >
+        class="payment-back">
         <i class="bi bi-arrow-left" aria-hidden="true"></i>
         Kembali ke Jadwal Saya
     </a>
@@ -835,8 +833,7 @@ if ($statusBayar === 'Sukses') {
                         <span class="payment-status <?= esc($statusClass, 'attr') ?>">
                             <i
                                 class="bi <?= esc($statusIcon, 'attr') ?>"
-                                aria-hidden="true"
-                            ></i>
+                                aria-hidden="true"></i>
 
                             <?= esc($statusBayar) ?>
                         </span>
@@ -844,16 +841,9 @@ if ($statusBayar === 'Sukses') {
 
                     <?php if ($statusBayar === 'Pending'): ?>
 
-                        <!-- PAYMENT INSTRUCTION -->
-
                         <div class="payment-instruction">
 
-                            <h3>Instruksi Pembayaran</h3>
-
-                            <div class="payment-instruction-row">
-                                <span>Metode Pembayaran</span>
-                                <strong><?= esc($metodeBayar) ?></strong>
-                            </div>
+                            <h3>Transaksi Pembayaran</h3>
 
                             <div class="payment-instruction-row">
                                 <span>Kode Transaksi</span>
@@ -866,148 +856,35 @@ if ($statusBayar === 'Sukses') {
                                 <span>Nominal</span>
                                 <strong>
                                     Rp<?= number_format(
-                                        (float) ($pembayaran['jumlah'] ?? $jumlah),
-                                        0,
-                                        ',',
-                                        '.'
-                                    ) ?>
+                                            (float) ($pembayaran['jumlah'] ?? $jumlah),
+                                            0,
+                                            ',',
+                                            '.'
+                                        ) ?>
                                 </strong>
                             </div>
 
-                            <!-- SIMULATION WARNING -->
-
-                            <div class="payment-simulation">
-
-                                <i
-                                    class="bi bi-exclamation-triangle"
-                                    aria-hidden="true"
-                                ></i>
-
-                                <div>
-
-                                    <strong>Simulasi Pembayaran</strong>
-
-                                    <p>
-                                        Ini merupakan simulasi pembayaran
-                                        untuk demonstrasi aplikasi.
-                                        Jangan mengirim uang sungguhan
-                                        berdasarkan informasi ini.
-                                    </p>
-
-                                </div>
-
-                            </div>
-
-                            <!-- METHOD INFORMATION -->
-
-                            <?php if ($metodeBayar === 'GoPay'): ?>
-
-                                <p class="payment-method-note">
-                                    Metode yang dipilih adalah GoPay.
-                                    Lanjutkan sesuai alur simulasi pembayaran.
-                                </p>
-
-                            <?php elseif ($metodeBayar === 'OVO'): ?>
-
-                                <p class="payment-method-note">
-                                    Metode yang dipilih adalah OVO.
-                                    Lanjutkan sesuai alur simulasi pembayaran.
-                                </p>
-
-                            <?php elseif ($metodeBayar === 'Transfer Bank'): ?>
-
-                                <p class="payment-method-note">
-                                    Metode yang dipilih adalah Transfer Bank.
-                                    Lanjutkan sesuai alur simulasi pembayaran.
-                                </p>
-
-                            <?php elseif ($metodeBayar === 'Virtual Account'): ?>
-
-                                <p class="payment-method-note">
-                                    Metode yang dipilih adalah Virtual Account.
-                                    Lanjutkan sesuai alur simulasi pembayaran.
-                                </p>
-
-                            <?php endif; ?>
-
                             <p class="payment-method-note">
-                                Status pembayaran tetap Pending sampai
-                                diverifikasi oleh admin.
+                                Transaksi kamu belum selesai. Lanjutkan pembayaran
+                                melalui halaman pembayaran Midtrans.
                             </p>
 
-                            <!-- UPLOAD PROOF -->
-
-                            <?php if (empty($pembayaran['bukti_bayar'])): ?>
-
-                                <div class="payment-upload">
-
-                                    <h4>Unggah Bukti Pembayaran</h4>
-
-                                    <form
-                                        action="<?= site_url(
-                                            'client/pembayaran/upload-bukti/' .
-                                            $idKonsultasi
+                            <form
+                                action="<?= site_url(
+                                            'client/pembayaran/buat-transaksi/' . $idKonsultasi
                                         ) ?>"
-                                        method="post"
-                                        enctype="multipart/form-data"
-                                    >
+                                method="post">
 
-                                        <?= csrf_field() ?>
+                                <?= csrf_field() ?>
 
-                                        <div class="payment-field">
+                                <button
+                                    type="submit"
+                                    class="payment-button">
+                                    <i class="bi bi-credit-card" aria-hidden="true"></i>
+                                    Lanjutkan Pembayaran
+                                </button>
 
-                                            <label for="bukti_bayar">
-                                                Pilih File Bukti Pembayaran
-                                            </label>
-
-                                            <input
-                                                type="file"
-                                                id="bukti_bayar"
-                                                name="bukti_bayar"
-                                                accept="image/jpeg,image/png,image/webp"
-                                                required
-                                            >
-
-                                            <small>
-                                                Format JPG, PNG, atau WebP.
-                                                Maksimal 2 MB.
-                                            </small>
-
-                                        </div>
-
-                                        <button
-                                            type="submit"
-                                            class="payment-button"
-                                        >
-                                            <i
-                                                class="bi bi-cloud-arrow-up"
-                                                aria-hidden="true"
-                                            ></i>
-
-                                            Unggah Bukti Pembayaran
-                                        </button>
-
-                                    </form>
-
-                                </div>
-
-                            <?php else: ?>
-
-                                <div class="payment-feedback">
-
-                                    <i
-                                        class="bi bi-hourglass-split"
-                                        aria-hidden="true"
-                                    ></i>
-
-                                    <span>
-                                        Bukti pembayaran sudah diunggah
-                                        dan sedang menunggu verifikasi admin.
-                                    </span>
-
-                                </div>
-
-                            <?php endif; ?>
+                            </form>
 
                         </div>
 
@@ -1044,8 +921,7 @@ if ($statusBayar === 'Sukses') {
 
                             <i
                                 class="bi bi-arrow-counterclockwise"
-                                aria-hidden="true"
-                            ></i>
+                                aria-hidden="true"></i>
 
                             <span>
                                 Pembayaran ini memiliki status Refund.
@@ -1057,69 +933,32 @@ if ($statusBayar === 'Sukses') {
 
                 <?php else: ?>
 
-                    <!-- SELECT PAYMENT METHOD -->
+                    <!-- MIDTRANS PAYMENT -->
+
+                    <div class="payment-field">
+                        <p>
+                            Pembayaran dilakukan secara aman melalui
+                            Midtrans. Klik tombol di bawah untuk memilih
+                            metode pembayaran yang tersedia.
+                        </p>
+                    </div>
 
                     <form
                         action="<?= site_url(
-                            'client/pembayaran/proses/' .
-                            $idKonsultasi
-                        ) ?>"
-                        method="post"
-                    >
+                                    'client/pembayaran/buat-transaksi/' . $idKonsultasi
+                                ) ?>"
+                        method="post">
 
                         <?= csrf_field() ?>
 
-                        <div class="payment-field">
-
-                            <label for="metode">
-                                Pilih Metode Pembayaran
-                            </label>
-
-                            <select
-                                name="metode"
-                                id="metode"
-                                required
-                            >
-
-                                <option value="">
-                                    Pilih metode pembayaran
-                                </option>
-
-                                <option value="GoPay">
-                                    GoPay
-                                </option>
-
-                                <option value="OVO">
-                                    OVO
-                                </option>
-
-                                <option value="Transfer Bank">
-                                    Transfer Bank
-                                </option>
-
-                                <option value="Virtual Account">
-                                    Virtual Account
-                                </option>
-
-                            </select>
-
-                            <small>
-                                Pilih salah satu metode untuk
-                                membuat transaksi simulasi pembayaran.
-                            </small>
-
-                        </div>
-
                         <button
                             type="submit"
-                            class="payment-button"
-                        >
+                            class="payment-button">
                             <i
-                                class="bi bi-arrow-right-circle"
-                                aria-hidden="true"
-                            ></i>
+                                class="bi bi-shield-lock"
+                                aria-hidden="true"></i>
 
-                            Lanjutkan Pembayaran
+                            Bayar Sekarang
                         </button>
 
                     </form>
@@ -1146,15 +985,17 @@ if ($statusBayar === 'Sukses') {
 
                 <strong>
                     Rp<?= number_format(
-                        $jumlahBayar,
-                        0,
-                        ',',
-                        '.'
-                    ) ?>
+                            $jumlahBayar,
+                            0,
+                            ',',
+                            '.'
+                        ) ?>
                 </strong>
 
                 <small>
-                    Untuk satu sesi konseling selama 60 menit.
+                    Untuk sesi konseling selama
+                    <?= esc($konsultasi['durasi_menit'] ?? 60) ?> menit.
+
                 </small>
 
             </section>
@@ -1186,8 +1027,7 @@ if ($statusBayar === 'Sukses') {
                         <div class="payment-step-number">2</div>
 
                         <p>
-                            Pilih metode pembayaran
-                            yang ingin digunakan.
+                            Klik tombol Bayar Sekarang untuk membuat transaksi.
                         </p>
 
                     </div>
@@ -1197,8 +1037,7 @@ if ($statusBayar === 'Sukses') {
                         <div class="payment-step-number">3</div>
 
                         <p>
-                            Unggah bukti pembayaran
-                            sesuai alur simulasi.
+                            Selesaikan pembayaran melalui halaman Midtrans.
                         </p>
 
                     </div>
@@ -1208,8 +1047,7 @@ if ($statusBayar === 'Sukses') {
                         <div class="payment-step-number">4</div>
 
                         <p>
-                            Tunggu verifikasi pembayaran
-                            dari admin.
+                            Tunggu hingga status pembayaran diperbarui otomatis.
                         </p>
 
                     </div>
@@ -1224,13 +1062,12 @@ if ($statusBayar === 'Sukses') {
 
                 <i
                     class="bi bi-shield-check"
-                    aria-hidden="true"
-                ></i>
+                    aria-hidden="true"></i>
 
                 <span>
-                    Halaman ini menggunakan simulasi pembayaran
-                    untuk kebutuhan pengembangan dan pengujian
-                    Counseling Platform.
+                    Pembayaran diproses secara aman melalui Midtrans.
+                    Status pembayaran akan diperbarui setelah
+                    notifikasi transaksi diterima.
                 </span>
 
             </div>

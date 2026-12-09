@@ -19,5 +19,9 @@ class PembayaranModel extends Model
         'status_bayar',
         'bukti_bayar',
         'kode_transaksi',
+        'snap_token',
+        'redirect_url',
+        'midtrans_transaction_id',
+        'payment_type',
     ];
 }

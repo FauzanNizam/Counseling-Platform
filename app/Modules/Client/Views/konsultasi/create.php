@@ -1,4 +1,3 @@
-
 <?= $this->extend('Modules\Shared\Views\layouts\client') ?>
 <?= $this->section('content') ?>
 
@@ -31,8 +30,7 @@ $successMessage = session()->getFlashdata('success');
 
 <link
     rel="stylesheet"
-    href="<?= base_url('assets/css/client-booking.css') ?>"
->
+    href="<?= base_url('assets/css/client-booking.css') ?>">
 
 <div class="booking-page">
 
@@ -42,8 +40,7 @@ $successMessage = session()->getFlashdata('success');
 
     <a
         href="<?= site_url('client/konsultan') ?>"
-        class="booking-back"
-    >
+        class="booking-back">
         <i class="bi bi-arrow-left" aria-hidden="true"></i>
         Kembali ke Cari Psikolog
     </a>
@@ -127,8 +124,7 @@ $successMessage = session()->getFlashdata('success');
 
                     <a
                         href="<?= site_url('client/konsultan') ?>"
-                        class="booking-secondary-button"
-                    >
+                        class="booking-secondary-button">
                         <i class="bi bi-arrow-left" aria-hidden="true"></i>
                         Cari Psikolog Lain
                     </a>
@@ -141,8 +137,7 @@ $successMessage = session()->getFlashdata('success');
                     class="booking-card"
                     id="bookingForm"
                     action="<?= site_url('client/konsultasi/simpan') ?>"
-                    method="post"
-                >
+                    method="post">
 
                     <?= csrf_field() ?>
 
@@ -153,8 +148,7 @@ $successMessage = session()->getFlashdata('success');
                         <div class="booking-heading-icon">
                             <i
                                 class="bi bi-calendar2-check"
-                                aria-hidden="true"
-                            ></i>
+                                aria-hidden="true"></i>
                         </div>
 
                         <div>
@@ -187,34 +181,36 @@ $successMessage = session()->getFlashdata('success');
 
                                 <i
                                     class="bi bi-calendar-week"
-                                    aria-hidden="true"
-                                ></i>
+                                    aria-hidden="true"></i>
 
                                 <select
                                     id="id_jadwal"
                                     name="id_jadwal"
-                                    required
-                                >
+                                    required>
 
                                     <option value="">
                                         Pilih jadwal praktik
                                     </option>
 
-                                    <?php foreach ($jadwal as $item): ?>
 
+                                    <?php foreach ($jadwal as $item): ?>
                                         <option
                                             value="<?= esc($item['id_jadwal'], 'attr') ?>"
+                                            data-tipe="<?= esc($item['tipe_layanan'], 'attr') ?>"
+                                            data-hari="<?= esc($item['hari'], 'attr') ?>"
+                                            data-mulai="<?= esc(substr($item['jam_mulai'], 0, 5), 'attr') ?>"
+                                            data-selesai="<?= esc(substr($item['jam_selesai'], 0, 5), 'attr') ?>"
+                                            data-tarif="<?= esc($item['tarif_per_jam'], 'attr') ?>"
                                             <?= (string) $selectedSchedule === (string) $item['id_jadwal']
                                                 ? 'selected'
-                                                : '' ?>
-                                        >
+                                                : '' ?>>
                                             <?= esc($item['hari']) ?>
                                             (<?= esc(substr($item['jam_mulai'], 0, 5)) ?>
-                                            –
-                                            <?= esc(substr($item['jam_selesai'], 0, 5)) ?>)
+                                            – <?= esc(substr($item['jam_selesai'], 0, 5)) ?>)
+                                            - <?= esc($item['tipe_layanan']) ?>
                                         </option>
-
                                     <?php endforeach; ?>
+
 
                                 </select>
 
@@ -239,8 +235,7 @@ $successMessage = session()->getFlashdata('success');
 
                                 <i
                                     class="bi bi-calendar3"
-                                    aria-hidden="true"
-                                ></i>
+                                    aria-hidden="true"></i>
 
                                 <input
                                     type="date"
@@ -248,8 +243,7 @@ $successMessage = session()->getFlashdata('success');
                                     name="tanggal"
                                     min="<?= esc($today, 'attr') ?>"
                                     value="<?= esc($selectedDate, 'attr') ?>"
-                                    required
-                                >
+                                    required>
 
                             </div>
 
@@ -276,14 +270,12 @@ $successMessage = session()->getFlashdata('success');
 
                             <i
                                 class="bi bi-chat-heart"
-                                aria-hidden="true"
-                            ></i>
+                                aria-hidden="true"></i>
 
                             <select
                                 id="tipe_sesi"
                                 name="tipe_sesi"
-                                required
-                            >
+                                required>
 
                                 <option value="">
                                     Pilih tipe sesi konseling
@@ -293,8 +285,7 @@ $successMessage = session()->getFlashdata('success');
                                     value="Online"
                                     <?= $selectedType === 'Online'
                                         ? 'selected'
-                                        : '' ?>
-                                >
+                                        : '' ?>>
                                     Online
                                 </option>
 
@@ -302,8 +293,7 @@ $successMessage = session()->getFlashdata('success');
                                     value="Pick-up"
                                     <?= $selectedType === 'Pick-up'
                                         ? 'selected'
-                                        : '' ?>
-                                >
+                                        : '' ?>>
                                     Pick-up Counseling
                                 </option>
 
@@ -313,6 +303,81 @@ $successMessage = session()->getFlashdata('success');
 
                     </div>
 
+                    <!-- DURASI KONSULTASI -->
+                    <div class="booking-field">
+                        <label for="durasi_menit">
+                            Durasi Konsultasi
+                            <span class="booking-required">*</span>
+                        </label>
+
+                        <div class="booking-input-wrap">
+                            <i class="bi bi-clock" aria-hidden="true"></i>
+
+                            <select id="durasi_menit" name="durasi_menit" required>
+                                <option value="">Pilih durasi</option>
+                                <option value="60"
+                                    <?= old('durasi_menit') == '60' ? 'selected' : '' ?>>
+                                    60 Menit
+                                </option>
+                                <option value="120"
+                                    <?= old('durasi_menit') == '120' ? 'selected' : '' ?>>
+                                    120 Menit
+                                </option>
+                                <option value="180"
+                                    <?= old('durasi_menit') == '180' ? 'selected' : '' ?>>
+                                    180 Menit
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- JAM MULAI -->
+                    <div class="booking-field">
+                        <label for="waktu_mulai">
+                            Jam Mulai
+                            <span class="booking-required">*</span>
+                        </label>
+
+                        <div class="booking-input-wrap">
+                            <i class="bi bi-clock-history" aria-hidden="true"></i>
+
+                            <select id="waktu_mulai" name="waktu_mulai" required>
+                                <option value="">Pilih durasi dan jadwal dahulu</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- RINGKASAN WAKTU DAN BIAYA -->
+                    <div id="bookingSummary" class="booking-summary" hidden>
+                        <h3>Ringkasan Konsultasi</h3>
+
+                        <div>
+                            <span>Jam mulai</span>
+                            <strong id="summaryStart">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Jam selesai</span>
+                            <strong id="summaryEnd">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Durasi</span>
+                            <strong id="summaryDuration">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Tarif per jam</span>
+                            <strong id="summaryRate">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Total biaya</span>
+                            <strong id="summaryTotal">-</strong>
+                        </div>
+                    </div>
+
+
                     <!-- SESSION INFORMATION -->
 
                     <div class="booking-session-info">
@@ -321,8 +386,7 @@ $successMessage = session()->getFlashdata('success');
 
                             <i
                                 class="bi bi-camera-video"
-                                aria-hidden="true"
-                            ></i>
+                                aria-hidden="true"></i>
 
                             <div>
                                 <strong>Online</strong>
@@ -337,8 +401,7 @@ $successMessage = session()->getFlashdata('success');
 
                             <i
                                 class="bi bi-car-front"
-                                aria-hidden="true"
-                            ></i>
+                                aria-hidden="true"></i>
 
                             <div>
                                 <strong>Pick-up Counseling</strong>
@@ -361,16 +424,14 @@ $successMessage = session()->getFlashdata('success');
                         class="booking-pickup"
                         <?= $selectedType === 'Pick-up'
                             ? ''
-                            : 'hidden' ?>
-                    >
+                            : 'hidden' ?>>
 
                         <div class="booking-pickup-header">
 
                             <div class="booking-pickup-icon">
                                 <i
                                     class="bi bi-geo-alt"
-                                    aria-hidden="true"
-                                ></i>
+                                    aria-hidden="true"></i>
                             </div>
 
                             <div>
@@ -404,8 +465,7 @@ $successMessage = session()->getFlashdata('success');
                                 placeholder="Masukkan alamat lengkap lokasi penjemputan beserta patokan..."
                                 <?= $selectedType === 'Pick-up'
                                     ? 'required'
-                                    : '' ?>
-                            ><?= esc(old('titik_jemput') ?? '') ?></textarea>
+                                    : '' ?>><?= esc(old('titik_jemput') ?? '') ?></textarea>
 
                             <small>
                                 Sertakan nama jalan, nomor bangunan,
@@ -431,8 +491,7 @@ $successMessage = session()->getFlashdata('success');
                                 placeholder="Masukkan alamat lengkap tujuan perjalanan..."
                                 <?= $selectedType === 'Pick-up'
                                     ? 'required'
-                                    : '' ?>
-                            ><?= esc(old('titik_tujuan') ?? '') ?></textarea>
+                                    : '' ?>><?= esc(old('titik_tujuan') ?? '') ?></textarea>
 
                             <small>
                                 Masukkan lokasi tujuan yang diinginkan
@@ -447,8 +506,7 @@ $successMessage = session()->getFlashdata('success');
 
                             <i
                                 class="bi bi-shield-check"
-                                aria-hidden="true"
-                            ></i>
+                                aria-hidden="true"></i>
 
                             <span>
                                 Informasi lokasi digunakan untuk
@@ -471,8 +529,7 @@ $successMessage = session()->getFlashdata('success');
 
                             <i
                                 class="bi bi-info-circle"
-                                aria-hidden="true"
-                            ></i>
+                                aria-hidden="true"></i>
 
                             <span>
                                 Pengajuan akan diproses oleh pihak
@@ -485,12 +542,10 @@ $successMessage = session()->getFlashdata('success');
                         <button
                             class="booking-button"
                             id="bookingSubmit"
-                            type="submit"
-                        >
+                            type="submit">
                             <i
                                 class="bi bi-calendar2-plus"
-                                aria-hidden="true"
-                            ></i>
+                                aria-hidden="true"></i>
 
                             Ajukan Janji Konseling
                         </button>
@@ -514,8 +569,7 @@ $successMessage = session()->getFlashdata('success');
                 <div class="booking-sidebar-label">
                     <i
                         class="bi bi-person-check"
-                        aria-hidden="true"
-                    ></i>
+                        aria-hidden="true"></i>
                     Psikolog Pilihanmu
                 </div>
 
@@ -549,8 +603,7 @@ $successMessage = session()->getFlashdata('success');
 
                     <i
                         class="bi bi-info-circle"
-                        aria-hidden="true"
-                    ></i>
+                        aria-hidden="true"></i>
 
                     <h2>Informasi Pengajuan</h2>
 
@@ -612,7 +665,6 @@ $successMessage = session()->getFlashdata('success');
 
 <script
     src="<?= base_url('assets/js/client-booking.js') ?>"
-    defer
-></script>
+    defer></script>
 
 <?= $this->endSection() ?>
