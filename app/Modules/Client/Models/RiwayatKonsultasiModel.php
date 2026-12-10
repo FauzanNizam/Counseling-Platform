@@ -18,7 +18,8 @@ class RiwayatKonsultasiModel extends Model
  users.no_telepon AS telepon_konsultan,
  jadwal_praktik.hari, 
  jadwal_praktik.jam_mulai, 
- jadwal_praktik.jam_selesai'
+ jadwal_praktik.jam_selesai,
+ pembayaran.status_bayar'
         )
             ->join(
                 'users',
@@ -27,6 +28,12 @@ class RiwayatKonsultasiModel extends Model
             ->join(
                 'jadwal_praktik',
                 'jadwal_praktik.id_jadwal = konsultasi.id_jadwal'
+            )
+            ->join(
+                'pembayaran',
+                'pembayaran.id_pembayaran = (SELECT MAX(p2.id_pembayaran) FROM pembayaran p2 WHERE p2.id_konsultasi = konsultasi.id_konsultasi)',
+                'left',
+                false
             )
             ->where('konsultasi.id_klien', $idKlien)
             ->orderBy('konsultasi.tanggal', 'DESC')

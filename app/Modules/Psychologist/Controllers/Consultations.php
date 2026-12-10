@@ -38,9 +38,16 @@ class Consultations extends BaseController
             ->select('
                 k.*,
                 u.nama_lengkap AS nama_klien,
-                u.no_telepon AS no_telepon_klien
+                u.no_telepon AS no_telepon_klien,
+                p.status_bayar AS status_bayar
             ')
             ->join('users u', 'u.id_user = k.id_klien')
+            ->join(
+                'pembayaran p',
+                'p.id_pembayaran = (SELECT MAX(p2.id_pembayaran) FROM pembayaran p2 WHERE p2.id_konsultasi = k.id_konsultasi)',
+                'left',
+                false
+            )
             ->where('k.id_konsultasi', $id)
             ->where('k.id_konsultan', $psychologistId)
             ->get()
@@ -340,7 +347,7 @@ class Consultations extends BaseController
             ->to($detailUrl)
             ->with(
                 'success',
-                'Link meeting berhasil disimpan. Link dapat ditampilkan kepada klien melalui halaman konsultasinya.'
+                'Link meeting berhasil disimpan. Link akan otomatis ditampilkan kepada klien di halaman Jadwal Saya setelah pembayaran terverifikasi.'
             );
     }
 
