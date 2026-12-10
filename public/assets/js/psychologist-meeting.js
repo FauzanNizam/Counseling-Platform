@@ -1,5 +1,23 @@
 
 document.addEventListener('DOMContentLoaded', function () {
+    const platformSelect = document.getElementById('meetingPlatform');
+    const meetingInput = document.getElementById('meetingLink');
+
+    function updateMeetingPlaceholder() {
+        if (!platformSelect || !meetingInput) return;
+
+        if (platformSelect.value === 'Zoom') {
+            meetingInput.placeholder = 'https://zoom.us/j/1234567890';
+        } else {
+            meetingInput.placeholder = 'https://meet.google.com/xxx-xxxx-xxx';
+        }
+    }
+
+    if (platformSelect && meetingInput) {
+        updateMeetingPlaceholder();
+        platformSelect.addEventListener('change', updateMeetingPlaceholder);
+    }
+
     const copyButtons = document.querySelectorAll(
         '.js-copy-meeting'
     );
