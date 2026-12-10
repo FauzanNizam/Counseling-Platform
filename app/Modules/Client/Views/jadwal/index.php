@@ -498,6 +498,12 @@ $errorMessage = session()->getFlashdata('error');
         color: #991b1b;
     }
 
+    .jadwal-page .jadwal-status.status-berlangsung {
+        border-color: #c4b5fd;
+        background: #f5f0ff;
+        color: #5b21b6;
+    }
+
     .jadwal-page .jadwal-status.status-other {
         border-color: #e5e7eb;
         background: #f9fafb;
@@ -626,6 +632,149 @@ $errorMessage = session()->getFlashdata('error');
     .jadwal-page .jadwal-action.cancel:hover {
         background: #fef2f2;
         color: #b91c1c;
+    }
+
+    .jadwal-page .jadwal-action.meeting-join {
+        background: #16a34a;
+        color: #fff;
+    }
+
+    .jadwal-page .jadwal-action.meeting-join:hover {
+        background: #15803d;
+        color: #fff;
+    }
+
+    .jadwal-page .jadwal-action.meeting-copy {
+        border-color: #d8bfff;
+        background: #fff;
+        color: #5b21b6;
+    }
+
+    .jadwal-page .jadwal-action.meeting-copy:hover {
+        background: #f5f0ff;
+        color: #4c1d95;
+    }
+
+    .jadwal-page .jadwal-payment-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 15px;
+        border: 1px solid #bbf7d0;
+        border-radius: 9px;
+        background: #f0fdf4;
+        color: #166534;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .jadwal-page .jadwal-payment-badge .bi {
+        font-size: 16px;
+    }
+
+    /* ==========================================
+       MEETING ACCESS BOX
+    ========================================== */
+
+    .jadwal-page .jadwal-meeting-box {
+        margin-top: 16px;
+        padding: 18px;
+        border: 1px solid #eae5f1;
+        border-radius: 12px;
+        background: #faf9fd;
+    }
+
+    .jadwal-page .jadwal-meeting-box.is-ready {
+        border-color: #bbf7d0;
+        background: #f0fdf4;
+    }
+
+    .jadwal-page .jadwal-meeting-box.is-waiting {
+        border-color: #ddd0ff;
+        background: #f5f0ff;
+    }
+
+    .jadwal-page .jadwal-meeting-box.is-locked {
+        border-color: #fde68a;
+        background: #fffbeb;
+    }
+
+    .jadwal-page .jadwal-meeting-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+
+    .jadwal-page .jadwal-meeting-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #292436;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .jadwal-page .jadwal-meeting-box.is-ready .jadwal-meeting-title {
+        color: #166534;
+    }
+
+    .jadwal-page .jadwal-meeting-box.is-waiting .jadwal-meeting-title {
+        color: #5b21b6;
+    }
+
+    .jadwal-page .jadwal-meeting-box.is-locked .jadwal-meeting-title {
+        color: #92400e;
+    }
+
+    .jadwal-page .jadwal-meeting-platform {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        background: #dcfce7;
+        color: #166534;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .jadwal-page .jadwal-meeting-desc {
+        margin: 0;
+        color: #514760;
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .jadwal-page .jadwal-meeting-box.is-ready .jadwal-meeting-desc {
+        color: #15803d;
+    }
+
+    .jadwal-page .jadwal-meeting-box.is-locked .jadwal-meeting-desc {
+        color: #92400e;
+    }
+
+    .jadwal-page .jadwal-meeting-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .jadwal-page .jadwal-meeting-feedback {
+        display: block;
+        margin-top: 10px;
+        color: #166534;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .jadwal-page .jadwal-meeting-feedback:empty {
+        display: none;
     }
 
     /* ==========================================
@@ -978,6 +1127,12 @@ $errorMessage = session()->getFlashdata('error');
                 if ($status === 'Dikonfirmasi') {
                     $statusClass = 'status-dikonfirmasi';
                     $statusIcon = 'bi-check-circle';
+                } elseif ($status === 'Berlangsung') {
+                    $statusClass = 'status-berlangsung';
+                    $statusIcon = 'bi-camera-video';
+                } elseif ($status === 'Selesai') {
+                    $statusClass = 'status-dikonfirmasi';
+                    $statusIcon = 'bi-check2-all';
                 } elseif ($status === 'Dibatalkan') {
                     $statusClass = 'status-dibatalkan';
                     $statusIcon = 'bi-x-circle';
@@ -985,6 +1140,13 @@ $errorMessage = session()->getFlashdata('error');
                     $statusClass = '';
                     $statusIcon = 'bi-hourglass-split';
                 }
+
+                $tipeSesi = (string) ($item['tipe_sesi'] ?? '');
+                $statusBayar = (string) ($item['status_bayar'] ?? '');
+                $pembayaranTerverifikasi = !empty($item['pembayaran_terverifikasi']);
+                $meetingVisible = !empty($item['meeting_visible']);
+                $meetingPlatform = (string) ($item['meeting_platform'] ?? '');
+                $meetingUrl = (string) ($item['meeting_url'] ?? '');
 
                 $nomorWhatsApp = preg_replace(
                     '/\D/',
@@ -1152,28 +1314,141 @@ $errorMessage = session()->getFlashdata('error');
 
                         </div>
 
+                        <?php if (
+                            $tipeSesi === 'Online' &&
+                            in_array($status, ['Dikonfirmasi', 'Berlangsung'], true)
+                        ): ?>
+
+                            <?php if ($pembayaranTerverifikasi && $meetingVisible): ?>
+
+                                <div class="jadwal-meeting-box is-ready">
+
+                                    <div class="jadwal-meeting-header">
+                                        <span class="jadwal-meeting-title">
+                                            <i class="bi bi-camera-video-fill" aria-hidden="true"></i>
+                                            Akses Konsultasi Online
+                                        </span>
+
+                                        <span class="jadwal-meeting-platform">
+                                            <?= esc($meetingPlatform) ?>
+                                        </span>
+                                    </div>
+
+                                    <p class="jadwal-meeting-desc">
+                                        Pembayaran telah terverifikasi. Klik tombol di bawah untuk
+                                        bergabung ke sesi konsultasi online.
+                                    </p>
+
+                                    <div class="jadwal-meeting-actions">
+                                        <a
+                                            href="<?= esc($meetingUrl, 'attr') ?>"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="jadwal-action meeting-join">
+                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                            Gabung <?= esc($meetingPlatform) ?>
+                                        </a>
+
+                                        <button
+                                            type="button"
+                                            class="jadwal-action meeting-copy js-copy-meeting-client"
+                                            data-link="<?= esc($meetingUrl, 'attr') ?>">
+                                            <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                            Salin Link
+                                        </button>
+                                    </div>
+
+                                    <span
+                                        class="jadwal-meeting-feedback"
+                                        role="status"
+                                        aria-live="polite"></span>
+
+                                </div>
+
+                            <?php elseif ($pembayaranTerverifikasi): ?>
+
+                                <div class="jadwal-meeting-box is-waiting">
+
+                                    <div class="jadwal-meeting-header">
+                                        <span class="jadwal-meeting-title">
+                                            <i class="bi bi-clock-history" aria-hidden="true"></i>
+                                            Menunggu Link Meeting
+                                        </span>
+                                    </div>
+
+                                    <p class="jadwal-meeting-desc">
+                                        Pembayaran sudah terverifikasi. Konsultan belum menambahkan
+                                        link Google Meet / Zoom. Silakan periksa kembali menjelang sesi dimulai.
+                                    </p>
+
+                                </div>
+
+                            <?php else: ?>
+
+                                <?php
+                                $lockedMessage = 'Selesaikan pembayaran terlebih dahulu. Link Google Meet / Zoom akan ditampilkan di sini setelah pembayaran terverifikasi.';
+
+                                if ($statusBayar === 'Pending') {
+                                    $lockedMessage = 'Pembayaran kamu masih menunggu verifikasi. Link Google Meet / Zoom akan ditampilkan otomatis setelah pembayaran terverifikasi.';
+                                } elseif ($statusBayar === 'Gagal') {
+                                    $lockedMessage = 'Pembayaran sebelumnya gagal/ditolak. Selesaikan pembayaran terlebih dahulu agar link meeting dapat ditampilkan.';
+                                } elseif ($statusBayar === 'Refund') {
+                                    $lockedMessage = 'Pembayaran untuk sesi ini berstatus Refund sehingga link meeting tidak ditampilkan.';
+                                }
+                                ?>
+
+                                <div class="jadwal-meeting-box is-locked">
+
+                                    <div class="jadwal-meeting-header">
+                                        <span class="jadwal-meeting-title">
+                                            <i class="bi bi-lock-fill" aria-hidden="true"></i>
+                                            Link Meeting Terkunci
+                                        </span>
+                                    </div>
+
+                                    <p class="jadwal-meeting-desc">
+                                        <?= esc($lockedMessage) ?>
+                                    </p>
+
+                                </div>
+
+                            <?php endif; ?>
+
+                        <?php endif; ?>
+
                     </div>
 
                     <!-- ==================================
                          ACTION BUTTONS
                     ================================== -->
 
-                    <?php if ($status === 'Dikonfirmasi'): ?>
+                    <?php if (in_array($status, ['Dikonfirmasi', 'Berlangsung'], true)): ?>
 
                         <div class="jadwal-card-actions">
 
                             <!-- PEMBAYARAN -->
 
-                            <a
-                                href="<?= site_url(
-                                            'client/pembayaran/' . $item['id_konsultasi']
-                                        ) ?>"
-                                class="jadwal-action">
-                                <i
-                                    class="bi bi-credit-card"
-                                    aria-hidden="true"></i>
-                                Bayar Sekarang
-                            </a>
+                            <?php if ($pembayaranTerverifikasi): ?>
+
+                                <span class="jadwal-payment-badge">
+                                    <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+                                    Pembayaran Terverifikasi
+                                </span>
+
+                            <?php elseif ($status === 'Dikonfirmasi'): ?>
+
+                                <a
+                                    href="<?= site_url(
+                                                'client/pembayaran/' . $item['id_konsultasi']
+                                            ) ?>"
+                                    class="jadwal-action">
+                                    <i
+                                        class="bi bi-credit-card"
+                                        aria-hidden="true"></i>
+                                    <?= $statusBayar === 'Pending' ? 'Lanjutkan Pembayaran' : 'Bayar Sekarang' ?>
+                                </a>
+
+                            <?php endif; ?>
 
                             <!-- WHATSAPP -->
 
@@ -1331,6 +1606,33 @@ $errorMessage = session()->getFlashdata('error');
             if (event.key === 'Escape' && modal.classList.contains('is-active')) {
                 tutupModal();
             }
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.js-copy-meeting-client').forEach(function(button) {
+            button.addEventListener('click', async function() {
+                const link = button.dataset.link;
+                const feedback = button
+                    .closest('.jadwal-meeting-box')
+                    ?.querySelector('.jadwal-meeting-feedback');
+
+                if (!link) {
+                    return;
+                }
+
+                try {
+                    await navigator.clipboard.writeText(link);
+
+                    if (feedback) {
+                        feedback.textContent = 'Link meeting berhasil disalin.';
+                    }
+                } catch (error) {
+                    if (feedback) {
+                        feedback.textContent = 'Gagal menyalin link. Silakan salin secara manual.';
+                    }
+                }
+            });
         });
     });
 </script>
