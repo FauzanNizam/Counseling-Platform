@@ -65,14 +65,14 @@ $routes->group(
         // ==========================================
         // DASHBOARD KLIEN
         // ==========================================
-    
+
         $routes->get('/', 'Dashboard::index');
 
 
         // ==========================================
         // PROFIL KLIEN
         // ==========================================
-    
+
         $routes->get('profile', 'Profile::index');
 
         $routes->post(
@@ -84,7 +84,7 @@ $routes->group(
         // ==========================================
         // SELF-ASSESSMENT
         // ==========================================
-    
+
         $routes->get(
             'assessment',
             'Assessment::index'
@@ -114,7 +114,7 @@ $routes->group(
         // ==========================================
         // KONSULTAN
         // ==========================================
-    
+
         $routes->get(
             'konsultan',
             'Konsultan::index'
@@ -129,7 +129,7 @@ $routes->group(
         // ==========================================
         // KONSULTASI
         // ==========================================
-    
+
         $routes->get(
             'konsultasi/buat',
             'Konsultasi::create'
@@ -138,6 +138,10 @@ $routes->group(
         $routes->post(
             'konsultasi/simpan',
             'Konsultasi::store'
+        );
+        $routes->get(
+            'konsultasi/ketersediaan',
+            'Konsultasi::availability'
         );
 
         $routes->get(
@@ -149,11 +153,16 @@ $routes->group(
         // ==========================================
         // JADWAL KLIEN
         // ==========================================
-    
+
         $routes->get(
             'jadwal',
             'Jadwal::index'
         );
+
+        // Hasil konsultasi klien
+        $routes->get('hasil', 'Hasil::index');
+        $routes->get('hasil/(:num)', 'Hasil::show/$1');
+        $routes->get('hasil/(:num)/download', 'Hasil::download/$1');
 
         $routes->post(
             'jadwal/batalkan/(:num)',
@@ -164,7 +173,7 @@ $routes->group(
         // ==========================================
         // PEMBAYARAN
         // ==========================================
-    
+
         $routes->get(
             'pembayaran/(:num)',
             'Pembayaran::index/$1'
@@ -174,15 +183,26 @@ $routes->group(
             'pembayaran/proses/(:num)',
             'Pembayaran::proses/$1'
         );
+        $routes->post(
+            'pembayaran/buat-transaksi/(:num)',
+            'Pembayaran::buatTransaksi/$1'
+        );
 
         $routes->post(
             'pembayaran/upload-bukti/(:num)',
             'Pembayaran::uploadBukti/$1'
         );
-
     }
 );
 
+// ==========================================
+// MIDTRANS WEBHOOK
+// ==========================================
+
+$routes->post(
+    'midtrans/notification',
+    '\Modules\Client\Controllers\Pembayaran::notification'
+);
 
 // ======================================================
 // ADMIN MODULE
@@ -199,14 +219,14 @@ $routes->group(
         // ==========================================
         // DASHBOARD ADMIN
         // ==========================================
-    
+
         $routes->get('/', 'Dashboard::index');
 
 
         // ==========================================
         // F-21: MANAJEMEN PENGGUNA
         // ==========================================
-    
+
         // READ
         $routes->get('users', 'Users::index');
 
@@ -249,7 +269,7 @@ $routes->group(
         // ==========================================
         // F-22: MANAJEMEN KONSULTAN
         // ==========================================
-    
+
         // READ
         $routes->get(
             'consultants',
@@ -301,7 +321,7 @@ $routes->group(
         // ==========================================
         // MANAJEMEN KONSULTASI
         // ==========================================
-    
+
         $routes->get(
             'consultations',
             'Consultations::index'
@@ -316,7 +336,7 @@ $routes->group(
         // ==========================================
         // VERIFIKASI PEMBAYARAN
         // ==========================================
-    
+
         $routes->post(
             'consultations/(:num)/payment/verify',
             'Consultations::verifyPayment/$1'
@@ -336,12 +356,11 @@ $routes->group(
         // ==========================================
         // LAPORAN ADMIN
         // ==========================================
-    
+
         $routes->get(
             'reports',
             'Reports::index'
         );
-
     }
 );
 
@@ -361,7 +380,7 @@ $routes->group(
         // ==========================================
         // DASHBOARD PSIKOLOG
         // ==========================================
-    
+
         $routes->get(
             '/',
             'Dashboard::index'
@@ -371,12 +390,18 @@ $routes->group(
         // ==========================================
         // JADWAL KONSULTASI
         // ==========================================
-    
+
         // Daftar konsultasi
         $routes->get(
             'consultations',
             'Consultations::index'
         );
+
+        // Hasil konsultasi
+        $routes->get('results', 'Results::index');
+        $routes->get('results/(:num)', 'Results::edit/$1');
+        $routes->post('results/(:num)', 'Results::save/$1');
+        $routes->get('results/(:num)/download', 'Results::download/$1');
 
         // Menerima konsultasi
         $routes->post(
@@ -410,7 +435,7 @@ $routes->group(
         );
 
         //JADWAL PRAKTEK PSIKOLOG
-    
+
         $routes->get(
             'practice-schedule',
             'PracticeSchedule::index'
@@ -429,6 +454,11 @@ $routes->group(
         $routes->post(
             'practice-schedule/(:num)/toggle',
             'PracticeSchedule::toggle/$1'
+        );
+        // Hapus jadwal praktik
+        $routes->post(
+            'practice-schedule/(:num)/delete',
+            'PracticeSchedule::delete/$1'
         );
 
         // Tambah link meeting untuk konsultasi
@@ -452,7 +482,7 @@ $routes->group(
         // ==========================================
         // PROFIL PSIKOLOG
         // ==========================================
-    
+
 
         $routes->get(
             'profile',
@@ -472,10 +502,10 @@ $routes->group(
         // ==========================================
         // FITUR SELANJUTNYA
         // ==========================================
-    
+
         // Klien dan Pesan akan ditambahkan
         // setelah controller masing-masing dibuat.
-    
+
     }
 );
 
