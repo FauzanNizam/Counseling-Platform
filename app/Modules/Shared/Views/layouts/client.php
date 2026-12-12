@@ -207,6 +207,12 @@
             gap: 11px;
         }
 
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
         .profile-info {
             text-align: right;
         }
@@ -572,13 +578,15 @@
 
             </div>
 
-            <!-- PROFIL PENGGUNA -->
-            <a
-                href="<?= site_url('client/profile') ?>"
-                class="profile"
-                title="Buka Profil Saya"
-                aria-label="Buka profil <?= esc($name, 'attr') ?>"
-            >
+            <!-- NOTIFIKASI DAN PROFIL PENGGUNA -->
+            <div class="topbar-actions">
+                <?= view('Modules\\Shared\\Views\\partials\\workspace\\notification_bell') ?>
+                <a
+                    href="<?= site_url('client/profile') ?>"
+                    class="profile"
+                    title="Buka Profil Saya"
+                    aria-label="Buka profil <?= esc($name, 'attr') ?>"
+                >
 
                 <div class="profile-info">
                     <div class="profile-name">
@@ -594,7 +602,8 @@
                     <?= esc($initial) ?>
                 </div>
 
-            </a>
+                </a>
+            </div>
 
         </header>
 

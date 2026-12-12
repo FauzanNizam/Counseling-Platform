@@ -3,6 +3,7 @@
 namespace Modules\Admin\Controllers;
 
 use App\Controllers\BaseController;
+use Modules\Shared\Models\NotificationModel;
 
 class Consultations extends BaseController
 {
@@ -247,6 +248,20 @@ class Consultations extends BaseController
                 ->with('error', 'Verifikasi gagal. Silakan periksa status pembayaran.');
         }
 
+        $consultation = $db->table('konsultasi')
+            ->select('id_klien')
+            ->where('id_konsultasi', $id)
+            ->get()
+            ->getRowArray();
+        if ($consultation) {
+            (new NotificationModel())->notify(
+                (int) $consultation['id_klien'],
+                'Pembayaran diverifikasi',
+                'Pembayaran konsultasi #' . $id . ' telah berhasil diverifikasi.',
+                'client/jadwal'
+            );
+        }
+
         return redirect()->to(site_url('admin/consultations/' . $id))
             ->with('success', 'Pembayaran berhasil diverifikasi.');
     }
@@ -295,6 +310,20 @@ class Consultations extends BaseController
         if (!$updated || $db->affectedRows() !== 1) {
             return redirect()->to(site_url('admin/consultations/' . $id))
                 ->with('error', 'Penolakan gagal. Silakan periksa status pembayaran.');
+        }
+
+        $consultation = $db->table('konsultasi')
+            ->select('id_klien')
+            ->where('id_konsultasi', $id)
+            ->get()
+            ->getRowArray();
+        if ($consultation) {
+            (new NotificationModel())->notify(
+                (int) $consultation['id_klien'],
+                'Pembayaran perlu diperbaiki',
+                'Bukti pembayaran konsultasi #' . $id . ' belum dapat diverifikasi. Silakan unggah bukti yang benar.',
+                'client/jadwal'
+            );
         }
 
         return redirect()->to(site_url('admin/consultations/' . $id))
