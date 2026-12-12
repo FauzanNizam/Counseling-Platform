@@ -1,3 +1,4 @@
+
 <?php
 
 namespace Modules\Client\Controllers;
@@ -7,6 +8,7 @@ use CodeIgniter\Exceptions\PageNotFoundException;
 use Modules\Client\Models\JadwalPraktikModel;
 use Modules\Client\Models\KonsultasiModel;
 use Modules\Client\Models\KonsultanModel;
+use Modules\Shared\Models\NotificationModel;
 
 class Konsultasi extends BaseController
 {
@@ -52,7 +54,6 @@ class Konsultasi extends BaseController
     /**
      * Menyimpan pengajuan konsultasi.
      */
-
     public function store()
     {
         // ==========================================
@@ -441,6 +442,15 @@ class Konsultasi extends BaseController
         // 13. REDIRECT BERHASIL
         // ==========================================
 
+        // Kirim notifikasi kepada psikolog.
+        (new NotificationModel())->notify(
+            (int) $jadwalTerkunci['id_konsultan'],
+            'Booking konsultasi baru',
+            'Klien mengajukan konsultasi untuk tanggal ' . $tanggal . '.',
+            'psychologist/consultations'
+        );
+
+        // Pengajuan berhasil.
         return redirect()
             ->to(site_url('client/jadwal'))
             ->with(
@@ -448,7 +458,6 @@ class Konsultasi extends BaseController
                 'Pengajuan janji konseling berhasil dikirim.'
             );
     }
-
 
     /**
      * Mengambil pilihan jam yang masih tersedia untuk booking.

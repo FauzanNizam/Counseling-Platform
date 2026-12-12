@@ -1,11 +1,13 @@
+
 <?php
 
 namespace Modules\Client\Controllers;
 
 use App\Controllers\BaseController;
+use App\Libraries\MidtransService;
 use Modules\Client\Models\KonsultasiModel;
 use Modules\Client\Models\PembayaranModel;
-use App\Libraries\MidtransService;
+use Modules\Shared\Models\NotificationModel;
 use Midtrans\Snap;
 use Midtrans\Transaction;
 use Throwable;
@@ -146,7 +148,6 @@ class Pembayaran extends BaseController
         )->with('success', 'Data pembayaran berhasil dibuat. Silakan lanjutkan pembayaran sesuai instruksi.');
     }
 
-
     public function buatTransaksi($idKonsultasi = null)
     {
         $idKlien = (int) session()->get('user_id');
@@ -283,7 +284,6 @@ class Pembayaran extends BaseController
         }
     }
 
-
     public function uploadBukti($idKonsultasi = null)
     {
         $idKlien = (int) session()->get('user_id');
@@ -374,6 +374,14 @@ class Pembayaran extends BaseController
                 ->with('error', 'Data bukti pembayaran gagal disimpan.');
         }
 
+        // Kirim notifikasi kepada seluruh administrator aktif.
+        (new NotificationModel())->notifyRole(
+            'administrator',
+            'Bukti pembayaran baru',
+            'Klien mengunggah bukti pembayaran untuk konsultasi #' . $idKonsultasi . '.',
+            'admin/consultations/' . $idKonsultasi
+        );
+
         return redirect()->to(
             site_url('client/pembayaran/' . $idKonsultasi)
         )->with(
@@ -381,8 +389,6 @@ class Pembayaran extends BaseController
             'Bukti pembayaran berhasil diunggah. Status tetap Pending sampai diverifikasi admin.'
         );
     }
-
-
 
     public function notification()
     {
@@ -525,7 +531,7 @@ class Pembayaran extends BaseController
             $dataUpdate = [
                 'status_bayar' => $statusBayar,
                 'midtrans_transaction_id' =>
-                $statusResponse->transaction_id ?? null,
+                    $statusResponse->transaction_id ?? null,
                 'payment_type' => $statusResponse->payment_type ?? null,
             ];
 
