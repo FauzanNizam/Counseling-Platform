@@ -209,11 +209,46 @@ class Consultants extends BaseController
             (string) ($input['spesialisasi'] ?? '')
         );
 
+        // VALIDASI DATA KONSULTAN
+        // Pesan validasi email sudah diterjemahkan.
+
         $rules = [
-            'nama_lengkap' => 'required|min_length[3]|max_length[100]',
-            'email' => 'required|valid_email|max_length[150]|is_unique[users.email]',
-            'password' => 'required|min_length[8]|max_length[72]',
-            'password_confirm' => 'required|matches[password]',
+            'nama_lengkap' => [
+                'rules' => 'required|min_length[3]|max_length[100]',
+                'errors' => [
+                    'required' => 'Nama lengkap wajib diisi.',
+                    'min_length' => 'Nama lengkap minimal 3 karakter.',
+                    'max_length' => 'Nama lengkap maksimal 100 karakter.',
+                ],
+            ],
+
+            'email' => [
+                'rules' => 'required|valid_email|max_length[150]|is_unique[users.email]',
+                'errors' => [
+                    'required' => 'Email wajib diisi.',
+                    'valid_email' => 'Format email tidak valid.',
+                    'max_length' => 'Email maksimal 150 karakter.',
+                    'is_unique' => 'Email sudah digunakan. Silakan gunakan email lain.',
+                ],
+            ],
+
+            'password' => [
+                'rules' => 'required|min_length[8]|max_length[72]',
+                'errors' => [
+                    'required' => 'Password wajib diisi.',
+                    'min_length' => 'Password minimal 8 karakter.',
+                    'max_length' => 'Password maksimal 72 karakter.',
+                ],
+            ],
+
+            'password_confirm' => [
+                'rules' => 'required|matches[password]',
+                'errors' => [
+                    'required' => 'Konfirmasi password wajib diisi.',
+                    'matches' => 'Konfirmasi password tidak sesuai.',
+                ],
+            ],
+
             'no_telepon' => 'permit_empty|max_length[20]',
             'alamat' => 'permit_empty',
             'no_str' => 'permit_empty|max_length[50]',
@@ -688,9 +723,6 @@ class Consultants extends BaseController
 
             $db->transCommit();
 
-            // ======================================
-            // PERBAIKAN REDIRECT SETELAH VERIFIKASI
-            // ======================================
             return redirect()
                 ->to(site_url('admin/consultants'))
                 ->with(
