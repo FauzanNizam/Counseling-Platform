@@ -820,6 +820,43 @@ $errorMessage = session()->getFlashdata('error');
         line-height: 1.75;
     }
 
+    .jadwal-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .jadwal-tab {
+        padding: 10px 17px;
+        border: 1px solid #e5dcef;
+        border-radius: 10px;
+        background: #fff;
+        color: #514760;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .jadwal-tab:hover {
+        border-color: #a78bfa;
+        color: #6d28d9;
+    }
+
+    .jadwal-tab.active {
+        border-color: #6d28d9;
+        background: #6d28d9;
+        color: #fff;
+    }
+
+    .jadwal-card[hidden] {
+        display: none !important;
+    }
+
+
+
     /* ==========================================
        RESPONSIVE
     ========================================== */
@@ -1084,6 +1121,15 @@ $errorMessage = session()->getFlashdata('error');
              SCHEDULE LIST
         ====================================== -->
 
+        <div class="jadwal-tabs" role="tablist">
+            <button type="button" class="jadwal-tab active" data-filter="semua">Semua</button>
+            <button type="button" class="jadwal-tab" data-filter="menunggu">Menunggu Konfirmasi</button>
+            <button type="button" class="jadwal-tab" data-filter="dikonfirmasi">Dikonfirmasi</button>
+            <button type="button" class="jadwal-tab" data-filter="berlangsung">Berlangsung</button>
+            <button type="button" class="jadwal-tab" data-filter="selesai">Selesai</button>
+            <button type="button" class="jadwal-tab" data-filter="kedaluwarsa">Kedaluwarsa</button>
+            <button type="button" class="jadwal-tab" data-filter="dibatalkan">Dibatalkan</button>
+        </div>
         <div class="jadwal-list">
 
             <?php foreach ($jadwalData as $item): ?>
@@ -1091,6 +1137,33 @@ $errorMessage = session()->getFlashdata('error');
                 <?php
                 $namaKonsultan = $item['nama_konsultan'] ?? 'Konsultan';
                 $status = $item['status'] ?? 'Tidak diketahui';
+
+                $timezone = new DateTimeZone('Asia/Makassar');
+                $hariIni = new DateTimeImmutable('today', $timezone);
+
+                $tanggalKategori = !empty($item['tanggal'])
+                    ? DateTimeImmutable::createFromFormat(
+                        '!Y-m-d',
+                        $item['tanggal'],
+                        $timezone
+                    )
+                    : false;
+
+                if ($status === 'Menunggu Konfirmasi') {
+                    $kategoriJadwal = 'menunggu';
+                } elseif ($status === 'Dikonfirmasi') {
+                    $kategoriJadwal = 'dikonfirmasi';
+                } elseif ($status === 'Berlangsung') {
+                    $kategoriJadwal = 'berlangsung';
+                } elseif ($status === 'Selesai') {
+                    $kategoriJadwal = 'selesai';
+                } elseif ($status === 'Dibatalkan') {
+                    $kategoriJadwal = 'dibatalkan';
+                } elseif ($tanggalKategori && $tanggalKategori < $hariIni) {
+                    $kategoriJadwal = 'kedaluwarsa';
+                } else {
+                    $kategoriJadwal = 'aktif';
+                }
 
                 $tanggalRaw = $item['tanggal'] ?? '';
                 $tanggalTimestamp = $tanggalRaw
@@ -1168,7 +1241,9 @@ $errorMessage = session()->getFlashdata('error');
                     . '?text=' . rawurlencode($pesanAwal);
                 ?>
 
-                <article class="jadwal-card">
+                <article
+                    class="jadwal-card"
+                    data-category="<?= esc($kategoriJadwal, 'attr') ?>">
 
                     <!-- CARD HEADER -->
 
@@ -1202,7 +1277,9 @@ $errorMessage = session()->getFlashdata('error');
                                 class="bi <?= esc($statusIcon, 'attr') ?>"
                                 aria-hidden="true"></i>
 
-                            <?= esc($status) ?>
+                            <?= $kategoriJadwal === 'kedaluwarsa'
+                                ? 'Kedaluwarsa'
+                                : esc($status) ?>
 
                         </span>
 
@@ -1635,10 +1712,30 @@ $errorMessage = session()->getFlashdata('error');
             });
         });
     });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabs = document.querySelectorAll('.jadwal-tab');
+        const cards = document.querySelectorAll('.jadwal-card');
+
+        tabs.forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                const filter = this.dataset.filter;
+
+                tabs.forEach(function(item) {
+                    item.classList.remove('active');
+                });
+
+                this.classList.add('active');
+
+                cards.forEach(function(card) {
+                    card.hidden = !(
+                        filter === 'semua' ||
+                        card.dataset.category === filter
+                    );
+                });
+            });
+        });
+    });
 </script>
 
 <?= $this->endSection() ?>
-
-
-
-
