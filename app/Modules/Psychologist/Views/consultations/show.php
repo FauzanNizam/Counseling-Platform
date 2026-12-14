@@ -806,6 +806,22 @@ $error = session()->getFlashdata('error');
                 Selesaikan Sesi
             </button>
 
+        <?php elseif ($status === 'Selesai'): ?>
+
+            <a
+                href="<?= esc(
+                    site_url(
+                        'psychologist/results/'
+                        . $consultationId
+                    ),
+                    'attr'
+                ) ?>"
+                class="psy-btn psy-btn--primary"
+            >
+                <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+                Hasil Konsultasi
+            </a>
+
         <?php endif; ?>
 
     </div>

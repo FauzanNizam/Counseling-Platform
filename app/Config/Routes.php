@@ -159,6 +159,11 @@ $routes->group(
             'Jadwal::index'
         );
 
+        // Hasil konsultasi klien
+        $routes->get('hasil', 'Hasil::index');
+        $routes->get('hasil/(:num)', 'Hasil::show/$1');
+        $routes->get('hasil/(:num)/download', 'Hasil::download/$1');
+
         $routes->post(
             'jadwal/batalkan/(:num)',
             'Jadwal::batalkan/$1'
@@ -391,6 +396,12 @@ $routes->group(
             'consultations',
             'Consultations::index'
         );
+
+        // Hasil konsultasi
+        $routes->get('results', 'Results::index');
+        $routes->get('results/(:num)', 'Results::edit/$1');
+        $routes->post('results/(:num)', 'Results::save/$1');
+        $routes->get('results/(:num)/download', 'Results::download/$1');
 
         // Menerima konsultasi
         $routes->post(

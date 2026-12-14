@@ -75,6 +75,7 @@ CREATE TABLE `laporan` (
   `id_konsultan` int(10) UNSIGNED NOT NULL,
   `catatan` text DEFAULT NULL,
   `rekomendasi` text DEFAULT NULL,
+  `pdf_path` varchar(255) DEFAULT NULL,
   `dibuat_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

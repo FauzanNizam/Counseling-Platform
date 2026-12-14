@@ -27,6 +27,11 @@
         <h2><?= esc($menungguKonfirmasi) ?></h2>
     </div>
 
+    <a class="stat-card stat-card--results" href="<?= site_url('psychologist/results') ?>">
+        <span>Hasil Konsultasi</span>
+        <h2><i class="bi bi-file-earmark-text" aria-hidden="true"></i></h2>
+    </a>
+
 </div>
 
 <!-- JADWAL KONSULTASI MENDATANG -->
