@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         } else {
                             await alertApi[method](message, title);
                         }
+
                         return;
                     } catch (error) {
                         console.error('AppAlert popup error:', error);
@@ -42,7 +43,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        // Fallback khusus notifikasi, bukan penghapusan.
         window.alert(title + '\n\n' + message);
     }
 
@@ -65,6 +65,58 @@ document.addEventListener('DOMContentLoaded', function () {
             console.error('Konfirmasi gagal:', error);
             return false;
         }
+    }
+
+    // ==================================================
+    // POPUP VALIDASI DARI CONTROLLER
+    // ==================================================
+
+    async function showValidationPopup(message) {
+        const normalized = String(message || '').toLowerCase();
+
+        // EMAIL SUDAH DIGUNAKAN
+        const duplicateEmail =
+            normalized.includes('email') &&
+            (
+                normalized.includes('unique') ||
+                normalized.includes('already') ||
+                normalized.includes('taken') ||
+                normalized.includes('exists') ||
+                normalized.includes('used') ||
+                normalized.includes('sudah digunakan') ||
+                normalized.includes('telah digunakan')
+            );
+
+        if (duplicateEmail) {
+            return showPopup(
+                'Email sudah digunakan. Silakan gunakan email lain.',
+                'Email Sudah Digunakan!',
+                'error'
+            );
+        }
+
+        // FORMAT EMAIL TIDAK VALID
+        const invalidEmail =
+            normalized.includes('email') &&
+            (
+                normalized.includes('valid') ||
+                normalized.includes('format')
+            );
+
+        if (invalidEmail) {
+            return showPopup(
+                message,
+                'Format Email Tidak Valid!',
+                'warning'
+            );
+        }
+
+        // VALIDASI FORM LAINNYA
+        return showPopup(
+            message,
+            'Form Belum Lengkap!',
+            'warning'
+        );
     }
 
     // ==================================================
@@ -189,11 +241,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const validationError = validateForm(form);
 
             if (validationError) {
-                await showPopup(
-                    validationError,
-                    'Form Belum Lengkap!',
-                    'warning'
-                );
+                await showValidationPopup(validationError);
 
                 processing = false;
                 return;
@@ -351,11 +399,7 @@ document.addEventListener('DOMContentLoaded', function () {
             validationFlash.dataset.message || '';
 
         if (message) {
-            showPopup(
-                message,
-                'Form Belum Lengkap!',
-                'warning'
-            );
+            showValidationPopup(message);
         }
     }
 });
