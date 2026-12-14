@@ -4,6 +4,7 @@ namespace Modules\Client\Controllers;
 
 use App\Controllers\BaseController;
 use Modules\Client\Models\RiwayatKonsultasiModel;
+use Modules\Shared\Models\NotificationModel;
 
 class Jadwal extends BaseController
 {
@@ -122,6 +123,13 @@ class Jadwal extends BaseController
             return redirect()->to(site_url('client/jadwal'))
                 ->with('error', 'Pembatalan gagal. Silakan muat ulang halaman dan coba lagi.');
         }
+
+        (new NotificationModel())->notify(
+            (int) $pengajuan['id_konsultan'],
+            'Booking dibatalkan klien',
+            'Klien membatalkan konsultasi tanggal ' . $pengajuan['tanggal'] . '.',
+            'psychologist/consultations'
+        );
 
         return redirect()->to(site_url('client/jadwal'))
             ->with('success', 'Pengajuan konseling berhasil dibatalkan.');

@@ -3,6 +3,7 @@
 namespace Modules\Psychologist\Controllers;
 
 use App\Controllers\BaseController;
+use Modules\Shared\Models\NotificationModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
 class Consultations extends BaseController
@@ -343,6 +344,13 @@ class Consultations extends BaseController
                 );
         }
 
+        (new NotificationModel())->notify(
+            (int) $consultation['id_klien'],
+            'Link meeting diperbarui',
+            'Psikolog menambahkan atau memperbarui link ' . $platform . ' untuk konsultasi Anda.',
+            'client'
+        );
+
         return redirect()
             ->to($detailUrl)
             ->with(
@@ -477,6 +485,34 @@ class Consultations extends BaseController
                     'error',
                     'Gagal memperbarui status. Silakan muat ulang halaman.'
                 );
+        }
+
+        $clientNotifications = [
+            'Dikonfirmasi' => [
+                'Konsultasi dikonfirmasi',
+                'Psikolog telah mengonfirmasi konsultasi Anda.',
+            ],
+            'Dibatalkan' => [
+                'Konsultasi ditolak',
+                'Psikolog belum dapat menerima pengajuan konsultasi Anda.',
+            ],
+            'Berlangsung' => [
+                'Sesi konsultasi dimulai',
+                'Psikolog telah memulai sesi konsultasi Anda.',
+            ],
+            'Selesai' => [
+                'Sesi konsultasi selesai',
+                'Sesi konsultasi Anda telah ditandai selesai.',
+            ],
+        ];
+
+        if (isset($clientNotifications[$newStatus])) {
+            (new NotificationModel())->notify(
+                (int) $consultation['id_klien'],
+                $clientNotifications[$newStatus][0],
+                $clientNotifications[$newStatus][1],
+                'client/jadwal'
+            );
         }
 
         return redirect()

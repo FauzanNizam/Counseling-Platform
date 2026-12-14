@@ -227,6 +227,27 @@
         text-decoration: none;
     }
 
+    .dashboard .notif-copy .meeting-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        margin-top: 12px;
+        padding: 11px 16px;
+        border-radius: 9px;
+        background: #5b21b6;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .dashboard .notif-copy .meeting-button:hover {
+        background: #471a91;
+        color: #fff;
+        text-decoration: none;
+    }
+
     .dashboard .whatsapp-button .bi {
         font-size: 17px;
     }
@@ -679,6 +700,47 @@
                         <?= esc($jadwalBerikutnya['status']) ?>
                     </strong>
                 </div>
+
+                <?php
+                $meetingUrl = trim(
+                    (string) ($jadwalBerikutnya['link_meeting'] ?? '')
+                );
+                $meetingParts = parse_url($meetingUrl);
+                $meetingHost = strtolower(
+                    is_array($meetingParts)
+                        ? ($meetingParts['host'] ?? '')
+                        : ''
+                );
+                $validMeetingUrl = filter_var(
+                    $meetingUrl,
+                    FILTER_VALIDATE_URL
+                ) !== false
+                    && strtolower($meetingParts['scheme'] ?? '') === 'https'
+                    && !isset($meetingParts['user'])
+                    && !isset($meetingParts['pass'])
+                    && (
+                        ($meetingHost === 'meet.google.com')
+                        || ($meetingHost === 'zoom.us')
+                        || str_ends_with($meetingHost, '.zoom.us')
+                    );
+                ?>
+
+                <?php if (
+                    ($jadwalBerikutnya['tipe_sesi'] ?? '') === 'Online'
+                    && $validMeetingUrl
+                ): ?>
+                    <div>
+                        <a
+                            href="<?= esc($meetingUrl, 'attr') ?>"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="meeting-button"
+                        >
+                            <i class="bi bi-camera-video" aria-hidden="true"></i>
+                            Gabung Meeting
+                        </a>
+                    </div>
+                <?php endif; ?>
 
                 <?php if (
                     $jadwalBerikutnya['status'] === 'Dikonfirmasi'

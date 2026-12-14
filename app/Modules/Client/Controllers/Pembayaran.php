@@ -3,11 +3,12 @@
 namespace Modules\Client\Controllers;
 
 use App\Controllers\BaseController;
-use Modules\Client\Models\KonsultasiModel;
-use Modules\Client\Models\PembayaranModel;
 use App\Libraries\MidtransService;
 use Midtrans\Snap;
 use Midtrans\Transaction;
+use Modules\Client\Models\KonsultasiModel;
+use Modules\Client\Models\PembayaranModel;
+use Modules\Shared\Models\NotificationModel;
 use Throwable;
 
 class Pembayaran extends BaseController
@@ -373,6 +374,13 @@ class Pembayaran extends BaseController
             return redirect()->back()
                 ->with('error', 'Data bukti pembayaran gagal disimpan.');
         }
+
+        (new NotificationModel())->notifyRole(
+            'administrator',
+            'Bukti pembayaran baru',
+            'Klien mengunggah bukti pembayaran untuk konsultasi #' . $idKonsultasi . '.',
+            'admin/consultations/' . $idKonsultasi
+        );
 
         return redirect()->to(
             site_url('client/pembayaran/' . $idKonsultasi)

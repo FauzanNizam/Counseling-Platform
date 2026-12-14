@@ -49,6 +49,14 @@ $routes->post(
     '\Modules\Auth\Controllers\Login::logout'
 );
 
+// Notifikasi untuk semua role yang sedang login.
+$routes->group('notifications', ['filter' => 'auth'], static function ($routes) {
+    $routes->get('/', '\Modules\Shared\Controllers\Notifications::index');
+    $routes->get('(:num)/open', '\Modules\Shared\Controllers\Notifications::open/$1');
+    $routes->post('(:num)/read', '\Modules\Shared\Controllers\Notifications::read/$1');
+    $routes->post('read-all', '\Modules\Shared\Controllers\Notifications::readAll');
+});
+
 
 // ======================================================
 // CLIENT MODULE

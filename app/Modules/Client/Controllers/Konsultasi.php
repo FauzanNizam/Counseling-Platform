@@ -7,6 +7,7 @@ use CodeIgniter\Exceptions\PageNotFoundException;
 use Modules\Client\Models\JadwalPraktikModel;
 use Modules\Client\Models\KonsultasiModel;
 use Modules\Client\Models\KonsultanModel;
+use Modules\Shared\Models\NotificationModel;
 
 class Konsultasi extends BaseController
 {
@@ -436,6 +437,13 @@ class Konsultasi extends BaseController
                 ->withInput()
                 ->with('error', 'Terjadi kesalahan saat menyimpan pengajuan.');
         }
+
+        (new NotificationModel())->notify(
+            (int) $jadwalTerkunci['id_konsultan'],
+            'Booking konsultasi baru',
+            'Klien mengajukan konsultasi untuk tanggal ' . $tanggal . '.',
+            'psychologist/consultations'
+        );
 
         // ==========================================
         // 13. REDIRECT BERHASIL
