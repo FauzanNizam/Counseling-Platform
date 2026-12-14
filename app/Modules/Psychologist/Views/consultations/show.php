@@ -110,6 +110,8 @@ $canManageMeeting = $tipeSesi === 'Online'
 // ==========================================
 
 $platform = $consultation['platform'] ?? '';
+$statusBayar = (string) ($consultation['status_bayar'] ?? '');
+$isPaymentVerified = ($statusBayar === 'Sukses');
 
 $meetingUrl = trim(
     (string) ($consultation['link_meeting'] ?? '')
@@ -439,6 +441,12 @@ $error = session()->getFlashdata('error');
                             <?= esc(
                                 $platform ?: 'Video Call'
                             ) ?>
+                            —
+                            <?php if ($isPaymentVerified): ?>
+                                Pembayaran klien sudah terverifikasi; link ini sudah tampil di halaman Jadwal Saya klien.
+                            <?php else: ?>
+                                Pembayaran klien belum terverifikasi; link tersimpan dan akan tampil ke klien setelah pembayaran terverifikasi.
+                            <?php endif; ?>
                         </p>
 
                         <div class="psy-meeting-saved__actions">
@@ -805,6 +813,22 @@ $error = session()->getFlashdata('error');
             >
                 Selesaikan Sesi
             </button>
+
+        <?php elseif ($status === 'Selesai'): ?>
+
+            <a
+                href="<?= esc(
+                    site_url(
+                        'psychologist/results/'
+                        . $consultationId
+                    ),
+                    'attr'
+                ) ?>"
+                class="psy-btn psy-btn--primary"
+            >
+                <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+                Hasil Konsultasi
+            </a>
 
         <?php endif; ?>
 

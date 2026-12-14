@@ -981,6 +981,15 @@ $errorMessage   = session()->getFlashdata('error');
 
             </div>
 
+            <a
+                href="<?= site_url('client/hasil') ?>"
+                class="profile-btn profile-btn-primary"
+                style="width:100%; margin-top:18px; justify-content:center;"
+            >
+                <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+                Hasil Konsultasi
+            </a>
+
         </section>
 
     </div>

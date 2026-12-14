@@ -221,12 +221,12 @@
 /* Tombol utama: Mulai Sesi / Gabung Meeting */
 
 .psy-btn--primary {
-    background: #5722a6;
+    background: #6d28d9;
     color: #fff;
 }
 
 .psy-btn--primary:hover {
-    background: #421785;
+    background: #4c1d95;
     color: #fff;
 }
 

@@ -27,6 +27,7 @@ $topbarTitle = $topbarTitle ?? 'Dashboard';
         <div class="topbar-title"><?= esc($topbarTitle) ?></div>
     </div>
     <div class="profile">
+        <?= view('Modules\\Shared\\Views\\partials\\workspace\\notification_bell') ?>
         <div class="profile-info">
             <div class="profile-name"><?= esc($name) ?></div>
             <div class="profile-role"><?= esc($roleLabel) ?></div>

@@ -96,14 +96,68 @@ class Users extends BaseController
         $password = (string) $this->request->getPost('password');
 
         $rules = [
-            'nama_lengkap' => 'required|min_length[3]|max_length[100]',
-            'email' => 'required|valid_email|max_length[150]|is_unique[users.email]',
-            'password' => 'required|min_length[8]|max_length[72]',
-            'password_confirm' => 'required|matches[password]',
-            'role' => 'required|in_list[klien,konsultan,administrator]',
-            'status_akun' => 'required|in_list[aktif,nonaktif,ditangguhkan]',
-            'no_telepon' => 'permit_empty|max_length[20]',
-            'alamat' => 'permit_empty',
+            'nama_lengkap' => [
+                'rules' => 'required|min_length[3]|max_length[100]',
+                'errors' => [
+                    'required' => 'Nama lengkap wajib diisi.',
+                    'min_length' => 'Nama lengkap minimal 3 karakter.',
+                    'max_length' => 'Nama lengkap maksimal 100 karakter.',
+                ],
+            ],
+
+            'email' => [
+                'rules' => 'required|valid_email|max_length[150]|is_unique[users.email]',
+                'errors' => [
+                    'required' => 'Email wajib diisi.',
+                    'valid_email' => 'Format email tidak valid.',
+                    'max_length' => 'Email maksimal 150 karakter.',
+                    'is_unique' => 'Email sudah digunakan.',
+                ],
+            ],
+
+            'password' => [
+                'rules' => 'required|min_length[8]|max_length[72]',
+                'errors' => [
+                    'required' => 'Password wajib diisi.',
+                    'min_length' => 'Password minimal 8 karakter.',
+                    'max_length' => 'Password maksimal 72 karakter.',
+                ],
+            ],
+
+            'password_confirm' => [
+                'rules' => 'required|matches[password]',
+                'errors' => [
+                    'required' => 'Konfirmasi password wajib diisi.',
+                    'matches' => 'Konfirmasi password tidak cocok.',
+                ],
+            ],
+
+            'role' => [
+                'rules' => 'required|in_list[klien,konsultan,administrator]',
+                'errors' => [
+                    'required' => 'Role wajib dipilih.',
+                    'in_list' => 'Role yang dipilih tidak valid.',
+                ],
+            ],
+
+            'status_akun' => [
+                'rules' => 'required|in_list[aktif,nonaktif,ditangguhkan]',
+                'errors' => [
+                    'required' => 'Status akun wajib dipilih.',
+                    'in_list' => 'Status akun yang dipilih tidak valid.',
+                ],
+            ],
+
+            'no_telepon' => [
+                'rules' => 'permit_empty|max_length[20]',
+                'errors' => [
+                    'max_length' => 'Nomor telepon maksimal 20 karakter.',
+                ],
+            ],
+
+            'alamat' => [
+                'rules' => 'permit_empty',
+            ],
         ];
 
         // Normalisasi data sebelum validasi.
@@ -300,7 +354,7 @@ class Users extends BaseController
                 'errors' => [
                     'required' => 'Email wajib diisi.',
                     'valid_email' => 'Format email tidak valid.',
-                    'is_unique' => 'Email sudah digunakan pengguna lain.',
+                    'is_unique' => 'Email sudah digunakan.',
                 ],
             ],
 
